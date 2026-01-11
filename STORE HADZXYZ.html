@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hadzxyz Store - Kebutuhan Hosting Termurah Dan Berkualitas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --primary-light: #a78bfa;
+            --secondary: #f59e0b;
+            --secondary-dark: #d97706;
+            --vps-color: #10b981;
+            --vps-dark: #059669;
+            --dark: #0f0f23;
+            --darker: #090917;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+            --gradient: linear-gradient(135deg, #8b5cf6, #6366f1);
+            --gradient-dark: linear-gradient(135deg, #7c3aed, #4f46e5);
+            --gradient-secondary: linear-gradient(135deg, #f59e0b, #f97316);
+            --gradient-vps: linear-gradient(135deg, #10b981, #059669);
+            --card-bg: rgba(20, 20, 40, 0.7);
+            --card-border: rgba(139, 92, 246, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--darker);
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.1) 0%, transparent 50%);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(15, 15, 35, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(139, 92, 246, 0.3);
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .cta-button {
+            background: var(--gradient);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5);
+            background: var(--gradient-dark);
+        }
+
+        .cta-button.secondary {
+            background: var(--gradient-secondary);
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+
+        .cta-button.secondary:hover {
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.5);
+            background: linear-gradient(135deg, #f97316, #ea580c);
+        }
+
+        .cta-button.vps {
+            background: var(--gradient-vps);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .cta-button.vps:hover {
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+            background: linear-gradient(135deg, #059669, #047857);
+        }
+
+        /* Hero Section dengan Video Background */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .video-background video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            opacity: 0.15;
+            filter: brightness(0.8) contrast(1.2) saturate(1.5);
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(9, 9, 23, 0.9) 0%, rgba(15, 15, 35, 0.7) 50%, rgba(9, 9, 23, 0.9) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: slideUp 1s ease-out;
+            line-height: 1.2;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            animation: slideUp 1s ease-out 0.2s both;
+            max-width: 600px;
+        }
+
+        /* Animated Particles Background */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--primary-light) 0%, transparent 70%);
+            opacity: 0.3;
+        }
+
+        /* Packages Section */
+        .packages {
+            padding: 100px 0;
+            background-color: rgba(15, 15, 35, 0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(139, 92, 246, 0.3);
+        }
+
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .package-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid var(--card-border);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .package-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+
+        .package-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .package-price {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .package-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .package-features li:last-child {
+            border-bottom: none;
+        }
+
+        .package-card.premium {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(99, 102, 241, 0.15));
+            border: 1px solid var(--primary);
+        }
+
+        .package-card.recommended {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(99, 102, 241, 0.2));
+            border: 1px solid var(--primary);
+        }
+
+        .package-card.recommended::before {
+            background: var(--gradient);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gradient);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);
+        }
+
+        .badge.secondary {
+            background: var(--gradient-secondary);
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);
+        }
+
+        .badge.vps {
+            background: var(--gradient-vps);
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+        }
+
+        /* VPS Section */
+        .vps {
+            padding: 100px 0;
+            background-color: rgba(15, 15, 35, 0.7);
+            position: relative;
+            z-index: 2;
+        }
+
+        .vps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .vps-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .vps-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-vps);
+        }
+
+        .vps-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.2);
+            border-color: rgba(16, 185, 129, 0.5);
+        }
+
+        .vps-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .vps-price {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-vps);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .vps-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .vps-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .vps-features li:last-child {
+            border-bottom: none;
+        }
+
+        /* Bot Rental Section */
+        .bot-rental {
+            padding: 100px 0;
+            background-color: rgba(15, 15, 35, 0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        .bot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .bot-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid var(--card-border);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .bot-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-secondary);
+        }
+
+        .bot-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(245, 158, 11, 0.2);
+            border-color: rgba(245, 158, 11, 0.5);
+        }
+
+        .bot-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .bot-price {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bot-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .bot-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .bot-features li:last-child {
+            border-bottom: none;
+        }
+
+        .bot-card.recommended {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(249, 115, 22, 0.15));
+            border: 1px solid var(--secondary);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background-color: rgba(15, 15, 35, 0.7);
+            position: relative;
+            z-index: 2;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 15px;
+            transition: all 0.3s;
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(139, 92, 246, 0.2);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Payment Section */
+        .payment {
+            padding: 80px 0;
+            background-color: rgba(15, 15, 35, 0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .payment-method {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: transform 0.3s;
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            min-width: 150px;
+        }
+
+        .payment-method:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .payment-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 15, 35, 0.9);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(139, 92, 246, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--card-bg);
+            color: var(--light);
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: 1px solid var(--card-border);
+        }
+
+        .social-links a:hover {
+            background: var(--gradient);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .copyright {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Button Container */
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Recommended Logo */
+        .recommended-logo {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--gradient);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Video Controls */
+        .video-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            z-index: 4;
+            display: flex;
+            gap: 10px;
+        }
+
+        .video-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(15, 15, 35, 0.8);
+            border: 1px solid rgba(139, 92, 246, 0.5);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .video-btn:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* Navigation Update */
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .packages-grid, .vps-grid, .bot-grid, .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-methods {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .hero-buttons .cta-button {
+                justify-content: center;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .video-controls {
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-bolt"></i>
+                    <span>HADZXYZ STORE</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#packages">Panel</a>
+                    <a href="#vps">VPS</a>
+                    <a href="#bot-rental">Sewa Bot</a>
+                    <a href="#bot-script">Script Bot</a>
+                    <a href="#features">Fitur</a>
+                    <a href="#payment">Pembayaran</a>
+                    <a href="#contact">Kontak</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section dengan Video Background -->
+    <section class="hero" id="home">
+        <!-- Video Background -->
+        <div class="video-background">
+            <!-- 
+                GANTI LINK VIDEO DI BAWAH INI DENGAN VIDEO ANDA
+                Format video: MP4, WebM, atau OGG
+                Untuk efek transparan, gunakan video dengan latar belakang gelap atau efek partikel
+            -->
+            <video id="bg-video" autoplay muted loop playsinline preload="auto">
+                <source src="https://files.catbox.moe/mkroh5.mp4" type="video/mp4">
+                <!-- Fallback video alternatif jika video utama tidak bisa dimuat -->
+                <source src="https://files.catbox.moe/mkroh5.mp4" type="video/mp4">
+                <!-- Fallback jika browser tidak support video -->
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        
+        <!-- Animated Particles -->
+        <div class="particles" id="particles"></div>
+        
+        <!-- Video Controls -->
+        <div class="video-controls">
+            <button class="video-btn" id="mute-btn">
+                <i class="fas fa-volume-up"></i>
+            </button>
+            <button class="video-btn" id="pause-btn">
+                <i class="fas fa-pause"></i>
+            </button>
+        </div>
+        
+        <!-- Hero Content -->
+        <div class="container">
+            <div class="hero-content">
+                <h1>Kebutuhan Hosting </h1>
+                <p>Nikmati pengalaman terbaik dengan panel hosting modern, VPS berkualitas tinggi, dan bot canggih. Server stabil 24/7 dengan performa maksimal dan harga terjangkau.</p>
+                <div class="hero-buttons">
+                    <a href="#packages" class="cta-button"><i class="fas fa-server"></i> Panel Hosting</a>
+                    <a href="#vps" class="cta-button"><i class="fas fa-cloud"></i> Virtual Private Server</a>
+                    <a href="#bot-script" class="cta-button secondary"><i class="fas fa-robot"></i> Script bot</a>
+                    <a href="#bot-rental" class="cta-button secondary"><i class="fas fa-robot"></i> Sewa Bot</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="packages" id="packages">
+        <div class="container">
+            <div class="section-title">
+                <h2>Panel Pterodactyl</h2>
+                <p>Pilih paket panel hosting yang sesuai dengan kebutuhan Anda</p>
+            </div>
+            <div class="packages-grid">
+                <!-- Package 1GB -->
+                <div class="package-card fade-in">
+                    <div class="package-name">2GB</div>
+                    <div class="package-price">Rp 2,5K/bulan</div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-memory"></i> 2GB RAM</li>
+                        <li><i class="fas fa-hdd"></i> 2GB Disk</li>
+                        <li><i class="fas fa-microchip"></i> 60% CPU</li>
+                        <li><i class="fas fa-shield-alt"></i> Garansi 10 Hari</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20ingin%20buy%20panel%202GB%20CPU60%" class="cta-button"><i class="fab fa-telegram"></i> ORDER NOW</a>
+                </div>
+
+                <!-- Package 2GB -->
+                <div class="package-card fade-in">
+                    <div class="package-name">3GB</div>
+                    <div class="package-price">Rp 3,5K/bulan</div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-memory"></i> 3GB RAM</li>
+                        <li><i class="fas fa-hdd"></i> 3GB Disk</li>
+                        <li><i class="fas fa-microchip"></i> 90% CPU</li>
+                        <li><i class="fas fa-shield-alt"></i> Garansi 15 Hari</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20ingin%20buy%20panel%203GB%20CPU90%" class="cta-button"><i class="fab fa-telegram"></i> ORDER NOW</a>
+                </div>
+
+                <!-- Package 3GB -->
+                <div class="package-card fade-in">
+                    <div class="package-name">4GB</div>
+                    <div class="package-price">Rp 4,5K/bulan</div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-memory"></i> 4GB RAM</li>
+                        <li><i class="fas fa-hdd"></i> 5GB Disk</li>
+                        <li><i class="fas fa-microchip"></i> 150% CPU</li>
+                        <li><i class="fas fa-shield-alt"></i> Garansi 20 Hari</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20ingin%20buy%20panel%204GB%20CPU120%" class="cta-button"><i class="fab fa-telegram"></i> ORDER NOW</a>
+                </div>
+
+                <!-- Package 4GB -->
+                <div class="package-card fade-in recommended">
+                    <div class="recommended-logo">
+                        <i class="fas fa-star"></i> Recommended
+                    </div>
+                    <div class="package-name">5GB</div>
+                    <div class="package-price">Rp 6K/bulan</div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-memory"></i> 5GB RAM</li>
+                        <li><i class="fas fa-hdd"></i> 6GB Disk</li>
+                        <li><i class="fas fa-microchip"></i> 250% CPU</li>
+                        <li><i class="fas fa-shield-alt"></i> Garansi 25 Hari</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20ingin%20buy%20panel%205GB%20CPU160%" class="cta-button"><i class="fab fa-telegram"></i> ORDER NOW</a>
+                </div>
+
+                <!-- Package 5GB -->
+                <div class="package-card fade-in">
+                    <div class="package-name">6GB</div>
+                    <div class="package-price">Rp 7K/bulan</div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-memory"></i> 6GB RAM</li>
+                        <li><i class="fas fa-hdd"></i> 7GB Disk</li>
+                        <li><i class="fas fa-microchip"></i> 300% CPU</li>
+                        <li><i class="fas fa-shield-alt"></i> Garansi 30 Hari</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20ingin%20buy%20panel%206GB%20CPU190%" class="cta-button"><i class="fab fa-telegram"></i> ORDER NOW</a>
+                </div>
+                <!-- Package 6GB -->
+                <div class="package-card fade-in">
+                    <div class="package-name">7GB</div>
+                    <div class="package-price">Rp 8K/bulan</div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-memory"></i> 7GB RAM</li>
+                        <li><i class="fas fa-hdd"></i> 8GB Disk</li>
+                        <li><i class="fas fa-microchip"></i> 350% CPU</li>
+                        <li><i class="fas fa-shield-alt"></i> Garansi 30 Hari</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20ingin%20buy%20panel%207GB%20CPU220%" class="cta-button"><i class="fab fa-telegram"></i> ORDER NOW</a>
+                </div>
+
+                <!-- Package 7GB -->
+                <div class="package-card fade-in">
+                    <div class="package-name">8GB</div>
+                    <div class="package-price">Rp 9K/bulan</div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-memory"></i> 8GB RAM</li>
+                        <li><i class="fas fa-hdd"></i> 9GB Disk</li>
+                        <li><i class="fas fa-microchip"></i> 400% CPU</li>
+                        <li><i class="fas fa-shield-alt"></i> Garansi 30 Hari</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20ingin%20buy%20panel%208GB%20CPU260%" class="cta-button"><i class="fab fa-telegram"></i> ORDER NOW</a>
+                </div>
+
+                <!-- Package Premium -->
+                <div class="package-card premium fade-in">
+                    <div class="badge">TERBAIK</div>
+                    <div class="package-name">UNLIMITED</div>
+                    <div class="package-price">Rp 15K/bulan</div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-memory"></i> RAM Unlimited</li>
+                        <li><i class="fas fa-hdd"></i>Disk Unlimited</li>
+                        <li><i class="fas fa-microchip"></i> CPU Unlimited</li>
+                        <li><i class="fas fa-shield-alt"></i> Garansi 30 Hari</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20ingin%20buy%20UNLIMITED%20PREMIUM" class="cta-button"><i class="fab fa-telegram"></i> ORDER NOW</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VPS Section -->
+    <section class="vps" id="vps">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="background: var(--gradient-vps); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    Virtual Private Server
+                </h2>
+                <p>VPS berkualitas tinggi dengan performa optimal untuk kebutuhan server Anda</p>
+            </div>
+            <div class="vps-grid">
+                <!-- VPS 1: RAM 4 CORE 2 -->
+                <div class="vps-card fade-in">
+                    <div class="vps-name">VPS Basic</div>
+                    <div class="vps-price">Rp 25K/bulan</div>
+                    <ul class="vps-features">
+                        <li><i class="fas fa-memory"></i> RAM 4 GB</li>
+                        <li><i class="fas fa-microchip"></i> 2 Core CPU</li>
+                        <li><i class="fas fa-hdd"></i> 30 GB SSD</li>
+                        <li><i class="fas fa-broadcast-tower"></i> 1 Gbps Network</li>
+                        <li><i class="fas fa-shield-alt"></i> Full Root Access</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20mau%20order%20VPS%20Basic%20(RAM%204%20Core%202)" class="cta-button"><i class="fab fa-telegram"></i> ORDER NOW</a>
+                </div>
+
+                <!-- VPS 2: RAM 8 CORE 4 -->
+                <div class="vps-card fade-in">
+                    <div class="badge">POPULER</div>
+                    <div class="vps-name">VPS Standard</div>
+                    <div class="vps-price">Rp 35K/bulan</div>
+                    <ul class="vps-features">
+                        <li><i class="fas fa-memory"></i> RAM 8 GB</li>
+                        <li><i class="fas fa-microchip"></i> 4 Core CPU</li>
+                        <li><i class="fas fa-hdd"></i> 50 GB SSD</li>
+                        <li><i class="fas fa-broadcast-tower"></i> 1 Gbps Network</li>
+                        <li><i class="fas fa-shield-alt"></i> Full Root Access</li>
+                    </ul>
+                   <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20mau%20order%20VPS%20sStandart%20(RAM%208%20Core%204)" class="cta-button"><i class="fab fa-telegram"></i> ORDER NOW</a>
+                </div>
+
+                <!-- VPS 3: RAM 16 CORE 4 -->
+                <div class="vps-card fade-in">
+                    <div class="vps-name">VPS Advanced</div>
+                    <div class="vps-price">Rp 50K/bulan</div>
+                    <ul class="vps-features">
+                        <li><i class="fas fa-memory"></i> RAM 16 GB</li>
+                        <li><i class="fas fa-microchip"></i> 4 Core CPU</li>
+                        <li><i class="fas fa-hdd"></i> 80 GB SSD</li>
+                        <li><i class="fas fa-broadcast-tower"></i> 1 Gbps Network</li>
+                        <li><i class="fas fa-shield-alt"></i> Full Root Access</li>
+                        <li><i class="fas fa-rocket"></i> Priority Support</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20mau%20order%20VPS%20Advanced%20(RAM%2016%20Core%204)" class="cta-button"><i class="fab fa-telegram"></i> ORDER NOW</a>
+                </div>
+
+                <!-- VPS 4: RAM 16 CORE 8 -->
+                <div class="vps-card fade-in">
+                    <div class="badge">TERBAIK</div>
+                    <div class="vps-name">VPS Premium</div>
+                    <div class="vps-price">Rp 60K/bulan</div>
+                    <ul class="vps-features">
+                        <li><i class="fas fa-memory"></i> RAM 16 GB</li>
+                        <li><i class="fas fa-microchip"></i> 8 Core CPU</li>
+                        <li><i class="fas fa-hdd"></i> 100 GB SSD</li>
+                        <li><i class="fas fa-broadcast-tower"></i> 1 Gbps Network</li>
+                        <li><i class="fas fa-shield-alt"></i> Full Root Access</li>
+                        <li><i class="fas fa-rocket"></i> Priority Support</li>
+                        <li><i class="fas fa-infinity"></i> Backup Harian</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20mau%20order%20VPS%20Premium%20(RAM%2016%20Core%208)" class="cta-button"><i class="fab fa-telegram"></i> ORDER NOW</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bot sewa Section -->
+    <section class="bot-rental" id="bot-rental">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sewa Bot</h2>
+                <p>Nikmati berbagai fitur premium dengan bot berkualitas</p>
+            </div>
+            <div class="bot-grid">
+                <!-- Bot 15 Hari -->
+                <div class="bot-card fade-in">
+                    <div class="bot-name">15 Hari</div>
+                    <div class="bot-price">Rp 5.000</div>
+                    <ul class="bot-features">
+                        <li><i class="fas fa-robot"></i> Bisa Invite Bot ke Grup</li>
+                        <li><i class="fas fa-crown"></i> Akses Premium Fitur</li>
+                        <li><i class="fas fa-clock"></i> Online 24 Jam</li>
+                        <li><i class="fas fa-bolt"></i> Anti Delay / Error</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20mau%20sewa%20bot%2015%20hari" class="cta-button secondary"><i class="fab fa-telegram"></i> ORDER NOW</a>
+                </div>
+
+                <!-- Bot 1 Bulan -->
+                <div class="bot-card fade-in recommended">
+                    <div class="badge secondary">REKOMENDASI</div>
+                    <div class="bot-name">1 Bulan</div>
+                    <div class="bot-price">Rp 15.000</div>
+                    <ul class="bot-features">
+                        <li><i class="fas fa-robot"></i> Bisa Invite Bot ke Grup</li>
+                        <li><i class="fas fa-crown"></i> Akses Premium Fitur</li>
+                        <li><i class="fas fa-clock"></i> Online 24 Jam</li>
+                        <li><i class="fas fa-bolt"></i> Anti Delay / Error</li>
+                        <li><i class="fas fa-plus"></i> Fitur terus bertambah</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%saya%20mau%20sewa%20bot%201%20bulan" class="cta-button secondary"><i class="fab fa-telegram"></i> ORDER NOW</a>
+                </div>
+
+                <!-- Bot 2 Bulan -->
+                <div class="bot-card fade-in">
+                    <div class="bot-name">2 Bulan</div>
+                    <div class="bot-price">Rp 30.000</div>
+                    <ul class="bot-features">
+                        <li><i class="fas fa-robot"></i> Bisa Invite Bot ke Grup</li>
+                        <li><i class="fas fa-crown"></i> Akses Premium Fitur</li>
+                        <li><i class="fas fa-clock"></i> Online 24 Jam</li>
+                        <li><i class="fas fa-bolt"></i> Anti Delay / Error</li>
+                        <li><i class="fas fa-plus"></i> Fitur terus bertambah</li>
+                        <li><i class="fas fa-shield-alt"></i> Fitur jaga grup lengkap</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20mau%20sewa%20bot%202%20bulan" class="cta-button secondary"><i class="fab fa-telegram"></i> ORDER NOW</a>
+                </div>
+
+                <!-- Bot Permanen -->
+                <div class="bot-card fade-in">
+                    <div class="badge secondary">TERBAIK</div>
+                    <div class="bot-name">1 tahun</div>
+                    <div class="bot-price">Rp 120.000</div>
+                    <ul class="bot-features">
+                        <li><i class="fas fa-robot"></i> Bisa Invite Bot ke Grup</li>
+                        <li><i class="fas fa-crown"></i> Akses Premium Fitur</li>
+                        <li><i class="fas fa-clock"></i> Online 24 Jam</li>
+                        <li><i class="fas fa-bolt"></i> Anti Delay / Error</li>
+                        <li><i class="fas fa-plus"></i> Fitur terus bertambah</li>
+                        <li><i class="fas fa-shield-alt"></i> Fitur jaga grup lengkap</li>
+                        <li><i class="fas fa-infinity"></i> Akses seumur hidup</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20mau%20sewa%20bot%20permanen" class="cta-button secondary"><i class="fab fa-telegram"></i> ORDER NOW</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <section class="bot-script" id="bot-script">
+        <div class="container">
+            <div class="section-title">
+                <h2>Script Bot</h2>
+                <p>Nikmati berbagai script dengn fitur langka dan anti pasaran</p>
+            </div>
+             <div class="bot-grid">
+                 <!-- List script bot -->
+                 <div class="bot-card fade-in">
+                    <div class="bot-name">Script bot md</div>
+                    <div class="bot-price">Rp 25.000</div>
+                    <ul class="bot-features">
+                        <li><i class="fas fa-robot"></i> Feture 1000+</li>
+                        <li><i class="fas fa-crown"></i> No enc 100%</li>
+                        <li><i class="fas fa-clock"></i> All feature works</li>
+                        <li><i class="fas fa-bolt"></i> Free updte</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20Ingin%20Order%20Script%20bot%20md" class="cta-button secondary"><i class="fab fa-telegram"></i> Pesan Sekarang</a>
+                </div>
+
+                  <div class="bot-card fade-in">
+                    <div class="bot-name">Script bot bug</div>
+                    <div class="bot-price">Rp 25.000</div>
+                    <ul class="bot-features">
+                        <li><i class="fas fa-robot"></i> Feture 250+</li>
+                        <li><i class="fas fa-crown"></i> No enc 100%</li>
+                        <li><i class="fas fa-clock"></i> All feature works</li>
+                        <li><i class="fas fa-bolt"></i> Free updte</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20Ingin%20Order%20Script%20bot%20bug" class="cta-button secondary"><i class="fab fa-telegram"></i> Pesan Sekarang</a>
+                </div>
+
+                 <div class="bot-card fade-in">
+                    <div class="bot-name">Script bot cpnel</div>
+                    <div class="bot-price">Rp 15.000</div>
+                    <ul class="bot-features">
+                        <li><i class="fas fa-robot"></i> Feture 100+</li>
+                        <li><i class="fas fa-crown"></i> No enc 100%</li>
+                        <li><i class="fas fa-clock"></i> Crate panel otomatis</li>
+                        <li><i class="fas fa-bolt"></i> Free updte</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20Ingin%20Order%20Script%20bot%20cpanel" class="cta-button secondary"><i class="fab fa-telegram"></i> Pesan Sekarang</a>
+                </div>
+
+                  <div class="bot-card fade-in">
+                    <div class="badge secondary">TERBAIK</div>
+                    <div class="bot-name">Script bot bug tele</div>
+                    <div class="bot-price">Rp 30.000</div>
+                    <ul class="bot-features">
+                        <li><i class="fas fa-robot"></i> Feture 100+</li>
+                        <li><i class="fas fa-crown"></i> No enc 100%</li>
+                        <li><i class="fas fa-clock"></i> All feature works</li>
+                        <li><i class="fas fa-bolt"></i> Free updte</li>
+                    </ul>
+                    <a href="https://t.me/mianomohaal?text=Halo,%20kak%20saya%20Ingin%20Order%20Script%20bot%20bug%20tele" class="cta-button secondary"><i class="fab fa-telegram"></i> Pesan Sekarang</a>
+                </div>
+             </div>
+        </div>
+     </section>
+    
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kelebihan Layanan</h2>
+                <p>Mengapa memilih Hadzxyz Store?</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Server Stabil 24/7</h3>
+                    <p>Uptime 99.9% dengan performa tinggi dan kecepatan optimal</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>VPS Legal</h3>
+                    <p>Menggunakan infrastruktur VPS legal dan terpercaya</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>Garansi 30 Hari</h3>
+                    <p>Garansi penuh 30 hari untuk kenyamanan Anda</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>Bisa Diperpanjang</h3>
+                    <p>Fleksibel dalam memperpanjang layanan kapan saja</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Bot Berkualitas</h3>
+                    <p>Bot dengan fitur lengkap dan performa optimal</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Support 24/7</h3>
+                    <p>Tim support siap membantu kapan saja</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="payment" id="payment">
+        <div class="container">
+            <div class="section-title">
+                <h2>Metode Pembayaran</h2>
+                <p>Berbagai metode pembayaran yang tersedia</p>
+            </div>
+            <div class="payment-methods">
+                <div class="payment-method fade-in">
+                    <div class="payment-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <span>Costumer Service</span>
+                    <small>62 838-7699-9143</small>
+                </div>
+                <div class="payment-method fade-in">
+                    <div class="payment-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <span>QRIS</span>
+                    <small>Semua E-Wallet</small>
+                </div>
+                <div class="payment-method fade-in">
+                    <div class="payment-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <span>E-Wallet</span>
+                    <small>Dana, OVO, GoPay</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="logo" style="justify-content: center; margin-bottom: 1.5rem;">
+                <i class="fas fa-bolt"></i>
+                <span>HADZXYZ STORE</span>
+            </div>
+            <div class="social-links">
+                <a href="https://wa.me/6283876999143" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://t.me/mianomohaal" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="https://instagram.com/@15.clay.xo_" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://youtube.com/@alwayshadzxyz" target="_blank"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="copyright">© 2024 Hadzxyz Store. All rights reserved.</p>
+            <p class="copyright" style="margin-top: 0.5rem; font-size: 0.8rem;">Panel Hosting • Virtual Private Server • Sewa Bot • Script bot</p>
+        </div>
+    </footer>
+
+    <script>
+        // Inisialisasi partikel animasi
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Ukuran acak antara 2px dan 6px
+                const size = Math.random() * 4 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Posisi acak
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Warna acak (ungu, oranye, atau hijau)
+                const colors = [
+                    'rgba(139, 92, 246, 0.5)',
+                    'rgba(165, 180, 252, 0.4)',
+                    'rgba(245, 158, 11, 0.5)',
+                    'rgba(251, 191, 36, 0.4)',
+                    'rgba(16, 185, 129, 0.5)',
+                    'rgba(52, 211, 153, 0.4)'
+                ];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.background = color;
+                
+                // Animasi
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                particle.style.animation = `pulse ${duration}s infinite ${delay}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Kontrol video
+        const video = document.getElementById('bg-video');
+        const muteBtn = document.getElementById('mute-btn');
+        const pauseBtn = document.getElementById('pause-btn');
+        
+        // Mute/unmute video
+        muteBtn.addEventListener('click', () => {
+            if (video.muted) {
+                video.muted = false;
+                muteBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            } else {
+                video.muted = true;
+                muteBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            }
+        });
+        
+        // Play/pause video
+        pauseBtn.addEventListener('click', () => {
+            if (video.paused) {
+                video.play();
+                pauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            } else {
+                video.pause();
+                pauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+            }
+        });
+
+        // Fungsi untuk menangani error video
+        function handleVideoError() {
+            console.log('Video utama tidak dapat dimuat, mencoba fallback...');
+            // Ganti ke video fallback jika ada
+            const videoSources = video.querySelectorAll('source');
+            if (videoSources.length > 1) {
+                // Coba sumber video kedua
+                videoSources[0].style.display = 'none';
+                video.load(); // Muat ulang video dengan sumber baru
+                video.play().catch(e => {
+                    console.log('Fallback video juga tidak dapat dimuat:', e);
+                    // Jika fallback juga gagal, sembunyikan video background
+                    document.querySelector('.video-background').style.display = 'none';
+                });
+            } else {
+                // Jika hanya ada satu sumber, sembunyikan video background
+                document.querySelector('.video-background').style.display = 'none';
+            }
+        }
+
+        // Tambahkan event listener untuk error video
+        video.addEventListener('error', handleVideoError);
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header background on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(15, 15, 35, 0.95)';
+                header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.4)';
+            } else {
+                header.style.background = 'rgba(15, 15, 35, 0.9)';
+                header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.3)';
+            }
+        });
+
+        // Add glow effect to cards on hover
+        document.querySelectorAll('.package-card, .vps-card, .bot-card, .feature-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                if (this.classList.contains('bot-card')) {
+                    this.style.boxShadow = '0 20px 40px rgba(245, 158, 11, 0.2)';
+                } else if (this.classList.contains('vps-card')) {
+                    this.style.boxShadow = '0 20px 40px rgba(16, 185, 129, 0.2)';
+                } else {
+                    this.style.boxShadow = '0 20px 40px rgba(139, 92, 246, 0.2)';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '';
+            });
+        });
+
+        // Inisialisasi partikel saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            
+            // Coba putar video dengan timeout untuk menghindari autoplay block
+            setTimeout(() => {
+                video.play().catch(e => {
+                    console.log('Autoplay diblokir, menunggu interaksi pengguna:', e);
+                    // Tampilkan pesan atau tombol untuk memutar video
+                });
+            }, 1000);
+        });
+
+        // Coba putar video saat ada interaksi pengguna
+        document.addEventListener('click', function initVideo() {
+            video.play().then(() => {
+                console.log('Video berhasil diputar setelah interaksi pengguna');
+            }).catch(e => {
+                console.log('Video masih tidak dapat diputar:', e);
+            });
+            // Hapus event listener setelah dicoba
+            document.removeEventListener('click', initVideo);
+        });
+    </script>
+</body>
+</html>
